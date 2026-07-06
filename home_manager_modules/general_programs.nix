@@ -35,6 +35,8 @@
 
     dropbox
     fastfetch
+
+    krita
   ];
   programs.git = {
     enable = true;

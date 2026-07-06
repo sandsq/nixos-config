@@ -22,7 +22,11 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixos-hardware.url = "github:NixOS/nixos-hardware?rev=66e1a090ded57a0f88e2b381a7d4daf4a5722c3f";
+    # nixos-hardware.url = "github:NixOS/nixos-hardware?rev=66e1a090ded57a0f88e2b381a7d4daf4a5722c3f";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     hyprland.url = "github:hyprwm/Hyprland"; # ?ref=v0.53.3";
     hyprgrass = {
       url = "github:horriblename/hyprgrass";
