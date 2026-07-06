@@ -47,7 +47,7 @@
     "/share/applications"
     "/share/xdg-desktop-portal"
   ];
-
+  xdg.portal.config.common.default = "*";
   networking.hostName = "nixos-L14"; # Define your hostname.
 
   # Set your time zone.
@@ -90,6 +90,8 @@
       export LD_LIBRARY_PATH=$NIX_LD_LIBRARY_PATH
       exec ${pkgs.python3}/bin/python "$@"
     '')
+    dotnetCorePackages.sdk_10_0-bin
+    dotnetCorePackages.runtime_10_0-bin
   ];
   services.flatpak.enable = true;
   xdg.portal.enable = true;

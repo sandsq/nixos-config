@@ -20,11 +20,14 @@ in
 
   home.packages = with pkgs; [
     godot
+    godot-mono
+    neovim
     nodejs
     claude-code
     google-chrome
     vlc
     discover-overlay
+    spotify
   ];
   programs.claude-code.mcpServers = {
     godot = {

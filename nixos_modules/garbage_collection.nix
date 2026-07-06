@@ -22,7 +22,7 @@ in
       };
       extra_args = mkOption {
         type = types.str;
-        default = "--delete-older-than 7d";
+        default = "--delete-older-than 28d";
       };
       auto_optimize_store = mkOption {
         type = types.bool;
