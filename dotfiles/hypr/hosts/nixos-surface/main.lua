@@ -94,6 +94,44 @@ hl.config({
     workspace_swipe_touch = true,
     workspace_swipe_cancel_ratio = 0.15,
   },
+  plugins = {
+       hyprgrass = {
+
+           -- sensitivity = 4.0,
+
+  --           -- must be >= 3
+  --           workspace_swipe_fingers = 3,
+
+  --           -- switching workspaces by swiping from an edge, this is separate from workspace_swipe_fingers
+  --           -- and can be used at the same time
+  --           -- possible values: l, r, u, or d
+  --           -- to disable it set it to anything else
+  --           workspace_swipe_edge = d,
+
+  --           -- in milliseconds
+  --           long_press_delay = 400,
+
+  --           -- resize windows by long-pressing on window borders and gaps.
+  --           -- If general:resize_on_border is enabled, general:extend_border_grab_area is
+  --           -- used for floating windows
+  --           resize_on_border_long_press = true,
+
+  --           -- in pixels, the distance from the edge that is considered an edge
+  --           edge_margin = 10,
+
+  --           -- emulates touchpad swipes when swiping in a direction that does not trigger
+  --           -- workspace swipe. ONLY triggers when finger count is equal to
+  --           -- workspace_swipe_fingers.
+
+  --           -- might be removed in the future in favor of event hooks
+  --           emulate_touchpad_swipe = false,
+
+  --           hyprgrass-bind = , edge:d:u, exec firefox,
+  --           hyprgrass-bindm = , longpress:2, movewindow,
+  --           hyprgrass-bind = , pinch:2:o, sendshortcut, CONTROL_L, PLUS, class:^(Aseprite)$,
+  --     },
+   },
+   },
 })
 
 hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })

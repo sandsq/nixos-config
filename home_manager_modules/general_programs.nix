@@ -30,8 +30,8 @@
     jq
     bc
 
-    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
-    quickshell
+    # inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # quickshell
 
     dropbox
     fastfetch
