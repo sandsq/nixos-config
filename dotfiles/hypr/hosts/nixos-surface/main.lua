@@ -125,6 +125,15 @@ hl.config({
 hl.plugin.hyprgrass.bind {
     pattern = {kind = "edge", origin = "d", direction = "u"},
     action = hl.dsp.exec_cmd("pkill -SIGRTMIN wvkbd")
+    -- SIGUSR1 to hide, SIGUSR2 to show
+}
+hl.plugin.hyprgrass.bind {
+    pattern = {kind = "pinch", fingers = 2, direction = "pinchout"},
+    action = hl.dsp.send_shortcut({mods = "CTRL", key = "MINUS"}),
+}
+hl.plugin.hyprgrass.bind {
+    pattern = {kind = "pinch", fingers = 2, direction = "pinchin"},
+    action = hl.dsp.send_shortcut({mods = "CTRL", key = "EQUAL"})
 }
 
 hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
