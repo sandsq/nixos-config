@@ -43,7 +43,7 @@ hl.config({
     },
     resize_on_border = false,
     allow_tearing = false,
-    layout = "dwindle",
+    -- layout = "dwindle",
   },
   decoration = {
     active_opacity = 0.95,
@@ -65,7 +65,7 @@ hl.config({
     enabled = true,
   },
   dwindle = {
-    pseudotile = true,
+    -- pseudotile = true,
     preserve_split = true,
   },
   master = {
