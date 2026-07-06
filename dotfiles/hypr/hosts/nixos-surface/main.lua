@@ -94,45 +94,38 @@ hl.config({
     workspace_swipe_touch = true,
     workspace_swipe_cancel_ratio = 0.15,
   },
-  plugins = {
+  plugin = {
        hyprgrass = {
 
-           -- sensitivity = 4.0,
+           sensitivity = 4.0,
 
-  --           -- must be >= 3
-  --           workspace_swipe_fingers = 3,
+             -- workspace_swipe_fingers = 3,
 
-  --           -- switching workspaces by swiping from an edge, this is separate from workspace_swipe_fingers
-  --           -- and can be used at the same time
-  --           -- possible values: l, r, u, or d
-  --           -- to disable it set it to anything else
-  --           workspace_swipe_edge = d,
+             -- switching workspaces by swiping from an edge, this is separate from workspace_swipe_fingers
+             -- and can be used at the same time
+             -- possible values: l, r, u, or d
+             -- to disable it set it to anything else
+             -- workspace_swipe_edge = d,
 
-  --           -- in milliseconds
-  --           long_press_delay = 400,
+            -- in milliseconds
+             long_press_delay = 400,
 
   --           -- resize windows by long-pressing on window borders and gaps.
   --           -- If general:resize_on_border is enabled, general:extend_border_grab_area is
   --           -- used for floating windows
-  --           resize_on_border_long_press = true,
+             resize_on_border_long_press = true,
 
   --           -- in pixels, the distance from the edge that is considered an edge
-  --           edge_margin = 10,
+             edge_margin = 10,
 
-  --           -- emulates touchpad swipes when swiping in a direction that does not trigger
-  --           -- workspace swipe. ONLY triggers when finger count is equal to
-  --           -- workspace_swipe_fingers.
-
-  --           -- might be removed in the future in favor of event hooks
-  --           emulate_touchpad_swipe = false,
-
-  --           hyprgrass-bind = , edge:d:u, exec firefox,
-  --           hyprgrass-bindm = , longpress:2, movewindow,
-  --           hyprgrass-bind = , pinch:2:o, sendshortcut, CONTROL_L, PLUS, class:^(Aseprite)$,
-  --     },
    },
    },
 })
+
+hl.plugin.hyprgrass.bind {
+    pattern = {kind = "edge", origin = "d", direction = "u"},
+    action = hl.dsp.exec_cmd("pkill -SIGRTMIN wvkbd")
+}
 
 hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
 hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
