@@ -8,13 +8,23 @@ hl.bind(main_mod .. " + semicolon",
 hl.bind(main_mod .. " + J", hl.dsp.exec_cmd(os.getenv("HOME") .. "/Dropbox/linux/hypr/specialff.sh"))
 hl.bind(main_mod .. " + CTRL + O", hl.dsp.workspace.toggle_special("spotify"))
 hl.bind(main_mod .. " + K", hl.dsp.workspace.toggle_special("shortcuts"))
-hl.bind(main_mod .. " + CTRL + D", hl.dsp.workspace.toggle_special("discord"))
+-- hl.bind(main_mod .. " + CTRL + D", hl.dsp.workspace.toggle_special("discord"))
+hl.bind(main_mod .. " + CTRL + D", hl.dsp.exec_cmd("discord"))
+hl.bind("F9", hl.dsp.pass({ window = "class:^(discord)$" }))
 
--- Session / launchers
-hl.bind(main_mod .. " + EQUAL", hl.dsp.exec_cmd("sleep 1 && hyprctl dispatch dpms off"))
-hl.bind(main_mod .. " + SHIFT + EQUAL", hl.dsp.exec_cmd("sleep 1 && hyprctl dispatch dpms on"))
+
+hl.bind(main_mod .. " + EQUAL", function()
+                 hl.timer(function()
+                   hl.dispatch(hl.dsp.dpms({ action = "toggle" }))
+                 end, {timeout = 100, type = "oneshot"})
+               end)
+-- hl.bind(main_mod .. " + SHIFT + EQUAL", function()
+--                  hl.timer(function()
+--                    hl.dispatch(hl.dsp.dpms({ action = "enable" }))
+--                  end, {timeout = 500, type = "oneshot"})
+--                end)
 hl.bind(main_mod .. " + code:36", hl.dsp.exec_cmd("konsole"), { release = true })
-hl.bind(main_mod .. " + Q", hl.dsp.window.kill())
+hl.bind(main_mod .. " + Q", hl.dsp.window.close())
 hl.bind(main_mod .. " + CTRL + M",
   hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(main_mod .. " + B", hl.dsp.window.float({ action = "toggle" }))
@@ -36,15 +46,24 @@ hl.bind(main_mod .. " + l", hl.dsp.layout("colresize +conf"))
 hl.bind(main_mod .. " + c", hl.dsp.layout("swapcol r"))
 hl.bind(main_mod .. " + g", hl.dsp.layout("swapcol l"))
 
+hl.bind(main_mod .. " + d", hl.dsp.layout("consume_or_expel prev"))
+hl.bind(main_mod .. " + slash", hl.dsp.layout("consume_or_expel next"))
+
 -- Move windows
 hl.bind(main_mod .. " + m", hl.dsp.window.move({ direction = "left" }))
 hl.bind(main_mod .. " + z", hl.dsp.window.move({ direction = "right" }))
 hl.bind(main_mod .. " + v", hl.dsp.window.move({ direction = "up" }))
 hl.bind(main_mod .. " + w", hl.dsp.window.move({ direction = "down" }))
 
+hl.bind(main_mod .. " + SHIFT + v", hl.dsp.window.resize({ x = 0, y = 10, relative = true}), { repeating = true })
+hl.bind(main_mod .. " + SHIFT + w", hl.dsp.window.resize({ x = 0, y = -10, relative = true}), { repeating = true })
+
+
 -- Switch workspaces
 hl.bind(main_mod .. " + 1", hl.dsp.focus({ workspace = 1 }))
 hl.bind(main_mod .. " + 2", hl.dsp.focus({ workspace = 2 }))
+hl.bind("CTRL + 2", hl.dsp.focus({ workspace = 2 }))
+
 hl.bind(main_mod .. " + 3", hl.dsp.focus({ workspace = 3 }))
 hl.bind(main_mod .. " + 4", hl.dsp.focus({ workspace = 4 }))
 hl.bind(main_mod .. " + 5", hl.dsp.focus({ workspace = 5 }))
@@ -99,3 +118,6 @@ hl.bind("XF86AudioPrev",
 -- Pass keys through to OBS
 hl.bind("CTRL + SHIFT + F9", hl.dsp.pass({ window = "class:^(com\\.obsproject\\.Studio)$" }))
 hl.bind("CTRL + SHIFT + F10", hl.dsp.pass({ window = "class:^(com\\.obsproject\\.Studio)$" }))
+
+-- experimental
+hl.bind(main_mod .. " + CTRL + P", hl.dsp.window.pin({action = "toggle"}))

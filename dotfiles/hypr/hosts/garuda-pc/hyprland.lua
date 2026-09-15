@@ -3,6 +3,7 @@
 -------------------
 local monitors = {
   main = "DP-3",
+  top = "DP-2",
   tablet = "HDMI-A-2",
 }
 
@@ -32,33 +33,39 @@ local workspaces = {
 -------------------
 --- autostart
 -------------------
-hl.on("hyprland.start", function()
-  hl.exec_cmd("dbus-update-activation-environment --systemd HYPRLAND_INSTANCE_SIGNATURE")
-  hl.exec_cmd("hyprshade auto")
+require("autostart")(workspaces)
+-- hl.on("hyprland.start", function()
+--   hl.exec_cmd("dbus-update-activation-environment --systemd HYPRLAND_INSTANCE_SIGNATURE")
+--   -- hl.exec_cmd("hyprshade auto")
+--   hl.exec_cmd("hyprsunset")
 
-  hl.exec_cmd("dropbox")
-  hl.exec_cmd("steam")
-  hl.exec_cmd("discover-overlay")
+--   hl.exec_cmd("firefox --name=default -P default", { workspace = workspaces.main })
 
-  hl.exec_cmd("subl", { workspace = workspaces.configs .. " silent" })
-  hl.exec_cmd("sleep 1 && firefox --name=default -P default", { workspace = workspaces.main })
+--   hl.exec_cmd("dropbox")
+--   hl.exec_cmd("steam")
+--   hl.exec_cmd("discover-overlay")
+--   hl.exec_cmd("sleep 1 && subl") --, { workspace = workspaces.configs .. " silent" })
+  
+--   hl.timer(function()
+--     hl.exec_cmd("pavucontrol", { workspace = workspaces.system_utils })--.. " silent" })
+--   end, {timeout = 3000, type = "oneshot"})
+--   hl.timer(function()
+--     hl.exec_cmd("/usr/local/Astrill/astrill", { workspace = workspaces.system_utils }) -- .. " silent" })
+--   end, {timeout = 3000, type = "oneshot"})
+--   hl.exec_cmd("firefox --name=videos --no-remote -P videos", { workspace = workspaces.media .. " silent" })
+--   hl.exec_cmd("awww-daemon")
 
-  hl.exec_cmd("spotify")
+--   hl.exec_cmd("/home/sand/Dropbox/linux/bars/waybar/launchwaybar.sh")
+--   hl.exec_cmd("/home/sand/Dropbox/linux/bars/eww/desktopwidgets/launcheww.sh")
 
-  hl.exec_cmd("pavucontrol", { workspace = workspaces.system_utils .. " silent" })
-  hl.exec_cmd("/usr/local/Astrill/astrill", { workspace = workspaces.system_utils .. " silent" })
-  hl.exec_cmd("firefox --name=videos --no-remote -P videos", { workspace = workspaces.media .. " silent" })
-  hl.exec_cmd("awww-daemon")
+--   hl.exec_cmd("hyprctl setcursor qogir_hl 48")
+--   hl.exec_cmd("systemctl --user start hyprpolkitagent")
 
-  hl.exec_cmd("/home/sand/Dropbox/linux/bars/waybar/launchwaybar.sh")
-  hl.exec_cmd("sleep 1 && /home/sand/Dropbox/linux/bars/eww/desktopwidgets/launcheww.sh")
+--   hl.exec_cmd("dunst")
+--   -- hl.exec_cmd("bluetoothctl connect 6C:56:97:58:A9:FF")
+--   hl.exec_cmd("sleep 5 && spotify")
 
-  hl.exec_cmd("hyprctl setcursor qogir_hl 48")
-  hl.exec_cmd("systemctl --user start hyprpolkitagent")
-
-  hl.exec_cmd("dunst")
-  hl.exec_cmd("bluetoothctl connect 6C:56:97:58:A9:FF")
-end)
+-- end)
 
 -------------------
 --- env variables
@@ -158,6 +165,7 @@ hl.config({
   scrolling = {
     fullscreen_on_one_column = false,
     focus_fit_method = 1,
+    -- follow_focus = false,
     direction = "right",
     explicit_column_widths = "0.333, 0.5, 0.667, 0.75, 1.0",
   }
@@ -216,14 +224,14 @@ hl.workspace_rule({ workspace = workspaces.steam, monitor = monitors.main })
 hl.workspace_rule({ workspace = workspaces.code, monitor = monitors.main })
 hl.workspace_rule({ workspace = workspaces.notes, monitor = monitors.main })
 hl.workspace_rule({ workspace = workspaces.misc1, monitor = monitors.main })
-hl.workspace_rule({ workspace = workspaces.misc2, monitor = monitors.main })
-hl.workspace_rule({ workspace = workspaces.system_utils, monitor = monitors.main })
-hl.workspace_rule({ workspace = workspaces.media, monitor = monitors.main })
+hl.workspace_rule({ workspace = workspaces.misc2, monitor = monitors.top })
+hl.workspace_rule({ workspace = workspaces.system_utils, monitor = monitors.top })
+hl.workspace_rule({ workspace = workspaces.media, monitor = monitors.top })
 
 --- Special workspaces with on-created-empty
 hl.workspace_rule({ workspace = "special:spotify", on_created_empty = "spotify", monitor = monitors.main })
 hl.workspace_rule({ workspace = "special:shortcuts", on_created_empty = "kate", monitor = monitors.main })
-hl.workspace_rule({ workspace = "special:discord", on_created_empty = "discord", monitor = monitors.main })
+-- hl.workspace_rule({ workspace = "special:discord", on_created_empty = "discord", monitor = monitors.main })
 
 hl.window_rule({ name = "fullscreen", match = { fullscreen = true }, no_dim = true })
 
@@ -232,12 +240,13 @@ hl.window_rule({ match = { class = "firefox" }, opacity = active_opacity .. " ov
 hl.window_rule({ match = { class = "^(pavucontrol)$" }, workspace = workspaces.system_utils })
 hl.window_rule({ match = { class = "^(Astrill)$" }, workspace = workspaces.system_utils })
 
+
+
 hl.window_rule({
   name = "steam_workspace_silent",
   match = { class = "^(steam)$", initial_class = "^(steam)$" },
   workspace = workspaces.steam .. " silent",
 })
-
 
 hl.window_rule({
   name = "ffxiv",
@@ -247,12 +256,13 @@ hl.window_rule({
   opacity = "1.0 override 1.0 override 1.0 override",
 })
 
-hl.window_rule({ match = { class = "steam_app_3156654695" }, fullscreen = true })
+-- hl.window_rule({ match = { class = "steam_app_3156654695" }, fullscreen = true })
+hl.window_rule({ match = { title = "FINAL FANTASY XIV" }, fullscreen = true})
 
 
 hl.window_rule({
   name = "games",
-  match = { class = "(steam_app_1390190|steam_app_2139460|steam_app_2246340|steam_app_899770|dota2)" },
+  match = { class = "(steam_app_1390190|steam_app_2139460|steam_app_2246340|steam_app_899770|dota2|steam_app_558990)" },
   workspace = workspaces.steam,
   fullscreen = true,
   no_dim = true,
@@ -271,6 +281,12 @@ hl.window_rule({ match = { class = godot_name }, tile = true })
 hl.window_rule({ match = { class = "^(" .. godot_name .. ")$" }, opacity = "0.9 override 0.9 override" })
 hl.window_rule({ match = { title = "Please Confirm\\.\\.\\." }, move = "5% 60%" })
 hl.window_rule({ match = { title = "Create New Node" }, move = "1% 9%" })
+hl.window_rule({
+  name = "godot game window",
+  match = { class = "^(fff)$"},
+  float = true,
+})
+
 
 
 hl.window_rule({ match = { title = ".*YouTube.*" }, opacity = "1 override 1 override" })
@@ -281,11 +297,12 @@ hl.window_rule({ match = { title = ".*jpg.*" }, opacity = "1 override 1 override
 hl.window_rule({ match = { title = ".*png.*" }, opacity = "1 override 1 override" })
 
 hl.window_rule({ match = { class = "com\\.obsproject\\.Studio" }, opacity = "1 1 override" })
-hl.window_rule({ match = { class = "^(xdg-desktop-portal-gtk)$" }, float = true })
+hl.window_rule({ match = { class = "^(xdg-desktop-portal-gtk)$" }, float = true, size = "40% 50%" })
+
 
 hl.window_rule({ match = { class = "^(obsidian)" }, workspace = workspaces.notes })
-hl.window_rule({ match = { class = "^(subl)$" }, workspace = workspaces.configs })
-hl.window_rule({ match = { class = "^(sublime_text)$" }, workspace = workspaces.configs })
+hl.window_rule({ match = { class = "^(subl)$" }, workspace = workspaces.configs .. " silent" })
+hl.window_rule({ match = { class = "^(sublime_text)$" }, workspace = workspaces.configs .. " silent" })
 
 hl.window_rule({ match = { class = "^(vlc)$" }, opacity = "1 override 1 override" })
 hl.window_rule({ match = { class = "^(krita)$" }, opacity = "1 override 1 override" })
@@ -320,7 +337,8 @@ hl.window_rule({ match = { class = "org.kde.kate" }, workspace = "special:shortc
 --- Special workspace: Discord
 hl.window_rule({ match = { class = "discord" }, float = true })
 hl.window_rule({ match = { class = "discord" }, size = "0.95*monitor_w 0.9*monitor_h" })
-hl.window_rule({ match = { class = "discord" }, workspace = "special:discord silent" })
+hl.window_rule({ match = { class = "discord" }, workspace = workspaces.misc2 })
+-- hl.window_rule({ match = { class = "discord" }, workspace = "special:discord silent" })
 
 --- Special workspace: Terminal (scratch)
 hl.workspace_rule({ workspace = "special:term", gaps_out = 50, gaps_in = 25, border_size = 5, monitor = monitors.main })
