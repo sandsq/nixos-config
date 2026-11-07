@@ -6,6 +6,9 @@ return function(workspaces)
 
     hl.exec_cmd("firefox --name=default -P default", { workspace = workspaces.main })
 
+   hl.exec_cmd("/home/sand/Dropbox/linux/bars/waybar/launchwaybar.sh")
+    hl.exec_cmd("/home/sand/Dropbox/linux/bars/eww/desktopwidgets/launcheww.sh")
+
     hl.exec_cmd("dropbox")
     hl.exec_cmd("steam")
     hl.exec_cmd("discover-overlay")
@@ -21,8 +24,7 @@ return function(workspaces)
     hl.exec_cmd("firefox --name=videos --no-remote -P videos", { workspace = workspaces.media .. " silent" })
     hl.exec_cmd("awww-daemon")
 
-    hl.exec_cmd("sleep 2 && /home/sand/Dropbox/linux/bars/waybar/launchwaybar.sh")
-    hl.exec_cmd("sleep 2 && /home/sand/Dropbox/linux/bars/eww/desktopwidgets/launcheww.sh")
+ 
 
     hl.exec_cmd("hyprctl setcursor qogir_hl 48")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
@@ -30,6 +32,8 @@ return function(workspaces)
     hl.exec_cmd("dunst")
     -- hl.exec_cmd("bluetoothctl connect 6C:56:97:58:A9:FF")
     hl.exec_cmd("sleep 5 && spotify")
+
+    hl.exec_cmd("xrandr --output DP-3 --primary")
 
   end)
 end

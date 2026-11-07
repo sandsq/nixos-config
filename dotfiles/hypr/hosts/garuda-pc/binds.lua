@@ -10,8 +10,12 @@ hl.bind(main_mod .. " + CTRL + O", hl.dsp.workspace.toggle_special("spotify"))
 hl.bind(main_mod .. " + K", hl.dsp.workspace.toggle_special("shortcuts"))
 -- hl.bind(main_mod .. " + CTRL + D", hl.dsp.workspace.toggle_special("discord"))
 hl.bind(main_mod .. " + CTRL + D", hl.dsp.exec_cmd("discord"))
-hl.bind("F9", hl.dsp.pass({ window = "class:^(discord)$" }))
-
+-- hl.bind("F9", hl.dsp.pass({ window = "class:^(discord)$" }))
+-- hl.bind("F8", hl.dsp.pass({ window = "class:^(discord)$" }))
+hl.bind("CTRL + SHIFT + M", hl.dsp.pass({ window = "class:^(discord)$" }))
+-- hl.bind("F9", hl.dsp.exec_cmd([[hyprctl dispatch 'hl.dsp.send_shortcut({ mods = "", key = "F9", window = "class:discord" })']]))
+-- Send SUPER + F4 to OBS when SUPER + F10 is pressed.
+hl.bind("F9", hl.dsp.send_shortcut({ mods = "CTRL + SHIFT", key = "M", window = "class:(discord)" }))
 
 hl.bind(main_mod .. " + EQUAL", function()
                  hl.timer(function()
@@ -99,6 +103,7 @@ hl.bind(main_mod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 
 -- Screenshots / cursor
 hl.bind("PRINT", hl.dsp.exec_cmd("~/Dropbox/linux/hypr/freezescreenshot.sh"))
+hl.bind("CTRL + PRINT", hl.dsp.exec_cmd("~/Dropbox/linux/hypr/recordregion.sh"))
 hl.bind(main_mod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprctl setcursor qogir_hl 48"))
 
 -- Media keys. binde -> repeating.

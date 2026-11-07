@@ -81,6 +81,12 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("NVD_BACKEND", "direct")
 
 
+hl.config({
+  debug = {
+    disable_logs = true
+  }
+})
+
 -------------------
 --- appearance
 -------------------
@@ -163,7 +169,7 @@ hl.config({
 
 hl.config({
   scrolling = {
-    fullscreen_on_one_column = false,
+    fullscreen_on_one_column = true,
     focus_fit_method = 1,
     -- follow_focus = false,
     direction = "right",
@@ -183,9 +189,9 @@ hl.config({
   input = {
     kb_layout = "us",
     -- dvorak is in keyboard hardware so don't need here
-    kb_variant = "",
+    kb_variant = "altgr-intl",
     kb_model = "",
-    kb_options = "",
+    kb_options = "lv3:ralt_switch",
     kb_rules = "",
 
     follow_mouse = 2,
@@ -216,6 +222,9 @@ require("binds")
 --- Layouts
 hl.workspace_rule({ workspace = workspaces.main, layout = "scrolling", layout_opts = { direction = "right" } })
 hl.workspace_rule({ workspace = workspaces.code, layout = "scrolling", layout_opts = { direction = "right" } })
+hl.workspace_rule({ workspace = workspaces.notes, layout = "scrolling", layout_opts = { direction = "right" } })
+hl.workspace_rule({ workspace = 7, layout = "scrolling", layout_opts = { direction = "right" } })
+hl.workspace_rule({ workspace = 9, layout = "scrolling", layout_opts = { direction = "right" } })
 
 --- Monitor assignments
 hl.workspace_rule({ workspace = workspaces.configs, monitor = monitors.main })
@@ -229,8 +238,20 @@ hl.workspace_rule({ workspace = workspaces.system_utils, monitor = monitors.top 
 hl.workspace_rule({ workspace = workspaces.media, monitor = monitors.top })
 
 --- Special workspaces with on-created-empty
-hl.workspace_rule({ workspace = "special:spotify", on_created_empty = "spotify", monitor = monitors.main })
-hl.workspace_rule({ workspace = "special:shortcuts", on_created_empty = "kate", monitor = monitors.main })
+-- hl.workspace_rule({ workspace = "special:spotify", on_created_empty = "spotify", monitor = monitors.main })
+hl.on("workspace.created", function(ws)
+    if ws.name ~= "special:spotify" then return end
+    if not ws.is_empty then return end
+
+    hl.exec_cmd("spotify", { workspace = ws.name })
+end)
+hl.on("workspace.created", function(ws)
+    if ws.name ~= "special:shortcuts" then return end
+    if not ws.is_empty then return end
+
+    hl.exec_cmd("kate", { workspace = ws.name })
+end)
+-- hl.workspace_rule({ workspace = "special:shortcuts", on_created_empty = "kate", monitor = monitors.main })
 -- hl.workspace_rule({ workspace = "special:discord", on_created_empty = "discord", monitor = monitors.main })
 
 hl.window_rule({ name = "fullscreen", match = { fullscreen = true }, no_dim = true })
@@ -241,6 +262,12 @@ hl.window_rule({ match = { class = "^(pavucontrol)$" }, workspace = workspaces.s
 hl.window_rule({ match = { class = "^(Astrill)$" }, workspace = workspaces.system_utils })
 
 
+
+hl.window_rule({
+  name = "ffxiv launcher",
+  match = { class = "^(steam_app_3156654695)$", initial_class = "^(steam_app_3156654695)$" },
+  workspace = workspaces.steam,
+})
 
 hl.window_rule({
   name = "steam_workspace_silent",
@@ -285,6 +312,20 @@ hl.window_rule({
   name = "godot game window",
   match = { class = "^(fff)$"},
   float = true,
+})
+hl.window_rule({ 
+  match = { 
+    class = "ryza-crafting-prototype"
+  },
+  float = true,
+  move = "(monitor_w*0.3) (monitor_h*0.1)" 
+})
+hl.window_rule({ 
+  match = { 
+    class = "typing-rpg"
+  },
+  float = true,
+  move = "(monitor_w*0.2) (monitor_h*0.1)" 
 })
 
 
