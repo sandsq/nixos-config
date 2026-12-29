@@ -113,7 +113,7 @@ hl.config({
       inactive_border = "rgba(595959aa)",
     },
     resize_on_border = true,
-    layout = "dwindle",
+    layout = "scrolling",
   },
 
   decoration = {
@@ -153,6 +153,22 @@ hl.animation({ leaf = "borderangle", enabled = true, speed = 8, bezier = "defaul
 hl.animation({ leaf = "fade", enabled = true, speed = 7, bezier = "default" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 8, bezier = "fast", style = "slidefade 75%" })
 hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 8, bezier = "default", style = "slidefadevert -25%" })
+
+-- hl.animation({ leaf = "fadeLayers", enabled = true, speed = 100, bezier = "default" })
+-- hl.layer_rule({
+--     name  = "wallpaper-crossfade",
+--     match = { namespace = "^hyprpaper$" },
+
+--     animation = "fade",
+-- })
+hl.config({
+    misc = {
+        force_default_wallpaper = 0,
+        disable_hyprland_logo   = true,
+        background_color        = 0x1a1a1a,
+    },
+})
+
 
 -------------------
 --- workspace and window appearance
@@ -327,7 +343,37 @@ hl.window_rule({
   float = true,
   move = "(monitor_w*0.2) (monitor_h*0.1)" 
 })
-
+hl.window_rule({ 
+  match = { 
+    -- title = ".*DEBUG.*"
+    class = "normal map color trainer"
+  },
+  float = true,
+  move = "(monitor_w*0.2) (monitor_h*0.1)" 
+})
+hl.window_rule({ 
+  match = { 
+    -- title = ".*DEBUG.*"
+    class = "triangle-game"
+  },
+  float = true,
+  move = "(monitor_w*0.2) (monitor_h*0.1)" 
+})
+hl.window_rule({ 
+  match = { 
+    -- title = ".*DEBUG.*"
+    class = "bow mv"
+  },
+  float = true,
+  move = "(monitor_w*0.2) (monitor_h*0.1)" 
+})
+hl.window_rule({
+  match = {
+    class = "steam_app_3393110"
+  },
+  scrolling_width = 1.0,
+  opacity = 1.0
+})
 
 
 hl.window_rule({ match = { title = ".*YouTube.*" }, opacity = "1 override 1 override" })
